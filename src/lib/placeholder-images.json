@@ -1,10 +1,11 @@
+
 {
   "placeholderImages": [
     {
       "id": "hero-1",
-      "description": "Abstract geometric shapes in vibrant colors",
-      "imageUrl": "https://picsum.photos/seed/h1/1600/900",
-      "imageHint": "abstract geometric"
+      "description": "TrendMC server logo",
+      "imageUrl": "https://cdn.discordapp.com/icons/1142769567874175066/5fd6c443abc292aa869143d8ab8a81ad.webp",
+      "imageHint": "server logo"
     },
     {
       "id": "cat-1",
