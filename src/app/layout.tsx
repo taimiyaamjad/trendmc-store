@@ -6,8 +6,8 @@ import { Footer } from '@/components/layout/footer';
 import { cn } from '@/lib/utils';
 
 export const metadata: Metadata = {
-  title: 'FireMC Store',
-  description: 'A free-to-play Public Minecraft Server.',
+  title: 'TrendMC Store',
+  description: 'Discover the latest trends in creative tech and design.',
 };
 
 export default function RootLayout({
