@@ -27,6 +27,9 @@ import {
 } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Logo } from '@/components/logo';
+import { useEffect, useState } from 'react';
+import { Product } from '@/lib/types';
+import { Skeleton } from '@/components/ui/skeleton';
 
 const categories = [
   {
@@ -51,43 +54,21 @@ const categories = [
   },
 ];
 
-const featuredPackages = [
-    {
-    id: 'prod-5',
-    name: 'Holo-Dragon AR Figurine',
-    price: '79.99 USD',
-    image: 'product-5-1',
-    color: 'hsl(190, 80%, 60%)',
-    bgColor: 'hsl(190, 80%, 20%)',
-  },
-  {
-    id: 'prod-3',
-    name: 'Neon Sunset Desk Mat',
-    price: '29.99 USD',
-    image: 'product-3-1',
-    color: 'hsl(350, 80%, 60%)',
-    bgColor: 'hsl(350, 80%, 20%)',
-  },
-  {
-    id: 'prod-1',
-    name: '8-Bit Hero DIY Kit',
-    price: '39.99 USD',
-    image: 'product-1-1',
-    color: 'hsl(45, 100%, 50%)',
-    bgColor: 'hsl(45, 100%, 20%)',
-  },
-    {
-    id: 'prod-7',
-    name: 'Corrupted Profile Glitch Print',
-    price: '49.99 USD',
-    image: 'product-7-1',
-    color: 'hsl(260, 80%, 60%)',
-    bgColor: 'hsl(260, 80%, 20%)',
-  },
-];
-
 export default function HomePage() {
   const heroImage = getImageById('hero-1');
+  const [featuredProducts, setFeaturedProducts] = useState<Product[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchProducts = async () => {
+      setIsLoading(true);
+      const allProducts = await getProducts();
+      // Select a few products to be "featured". For now, just take the first 4.
+      setFeaturedProducts(allProducts.slice(0, 4));
+      setIsLoading(false);
+    }
+    fetchProducts();
+  }, []);
 
   return (
     <div className="flex flex-col">
@@ -161,50 +142,60 @@ export default function HomePage() {
               <h2 className="text-primary font-bold tracking-widest text-sm mb-4 uppercase">
                 Featured Products
               </h2>
-              <div className="grid grid-cols-1 gap-4">
-                {featuredPackages.map((pkg, i) => {
-                  const image = getImageById(pkg.image);
-                  return (
-                    <motion.div
-                      key={pkg.id}
-                      initial={{ opacity: 0, y: 20 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.5, delay: 0.3 + i * 0.1 }}
-                    >
-                      <Link href={`/products/${pkg.id}`} className="block group">
-                        <Card
-                          className="bg-card/50 border-2 border-transparent transition-all group-hover:border-primary/80 group-hover:scale-[1.02]"
-                          style={{ '--featured-color': pkg.color, '--featured-bg-color': pkg.bgColor } as React.CSSProperties}
-                        >
-                          <div
-                            className="flex items-center gap-6 p-4"
-                            style={{
-                              background: `linear-gradient(to right, var(--featured-bg-color) 0%, transparent 80%)`,
-                            }}
+              {isLoading ? (
+                <div className="grid grid-cols-1 gap-4">
+                  {Array.from({ length: 4 }).map((_, i) => (
+                    <div key={i} className="flex items-center gap-6 p-4 rounded-lg bg-card/50">
+                      <Skeleton className="h-20 w-20 rounded-md" />
+                      <div className="flex-1 space-y-2">
+                        <Skeleton className="h-4 w-3/4" />
+                        <Skeleton className="h-4 w-1/2" />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <div className="grid grid-cols-1 gap-4">
+                  {featuredProducts.map((product, i) => {
+                    const image = getImageById(product.images[0]);
+                    return (
+                      <motion.div
+                        key={product.id}
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.5, delay: 0.3 + i * 0.1 }}
+                      >
+                        <Link href={`/products/${product.id}`} className="block group">
+                          <Card
+                            className="bg-card/50 border-2 border-transparent transition-all group-hover:border-primary/80 group-hover:scale-[1.02]"
                           >
-                            <Image
-                              src={image.imageUrl}
-                              alt={pkg.name}
-                              width={80}
-                              height={80}
-                              className="rounded-md"
-                              data-ai-hint={image.imageHint}
-                            />
-                            <div className="flex-1">
-                              <h3 className="font-bold text-lg text-white">
-                                {pkg.name}
-                              </h3>
+                            <div
+                              className="flex items-center gap-6 p-4"
+                            >
+                              <Image
+                                src={image.imageUrl}
+                                alt={product.name}
+                                width={80}
+                                height={80}
+                                className="rounded-md"
+                                data-ai-hint={image.imageHint}
+                              />
+                              <div className="flex-1">
+                                <h3 className="font-bold text-lg text-white">
+                                  {product.name}
+                                </h3>
+                              </div>
+                              <p className="font-bold text-xl text-white">
+                                ${product.price.toFixed(2)}
+                              </p>
                             </div>
-                            <p className="font-bold text-xl text-white">
-                              ${pkg.price.split(' ')[0]}
-                            </p>
-                          </div>
-                        </Card>
-                      </Link>
-                    </motion.div>
-                  );
-                })}
-              </div>
+                          </Card>
+                        </Link>
+                      </motion.div>
+                    );
+                  })}
+                </div>
+              )}
             </section>
 
             <section className="space-y-8 text-muted-foreground">
