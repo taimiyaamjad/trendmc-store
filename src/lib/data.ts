@@ -1,4 +1,4 @@
-import { collection, getDocs, doc, getDoc, addDoc, updateDoc, deleteDoc, query, where } from 'firebase/firestore';
+import { collection, getDocs, doc, getDoc, addDoc, updateDoc, deleteDoc, query, where, Timestamp } from 'firebase/firestore';
 import { db } from './firebase';
 import { Product, Category, Review } from './types';
 
@@ -52,7 +52,11 @@ export async function getProductById(id: string): Promise<Product | undefined> {
 
 export async function addProduct(product: Omit<Product, 'id' | 'reviews'>): Promise<string> {
     const productsCol = collection(db, 'products');
-    const docRef = await addDoc(productsCol, { ...product, reviews: [] });
+    const docRef = await addDoc(productsCol, { 
+        ...product, 
+        reviews: [],
+        createdAt: Timestamp.now() 
+    });
     return docRef.id;
 }
 

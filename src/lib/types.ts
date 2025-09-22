@@ -15,6 +15,10 @@ export interface Product {
   category: string;
   images: string[];
   reviews: Review[];
+  createdAt?: {
+    seconds: number;
+    nanoseconds: number;
+  };
 }
 
 export interface Category {
