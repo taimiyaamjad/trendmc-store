@@ -1,6 +1,7 @@
 import { getProductById } from '@/lib/data';
 import { notFound } from 'next/navigation';
 import Image from 'next/image';
+import Link from 'next/link';
 import { Star, StarHalf, UserCircle } from 'lucide-react';
 import { Metadata } from 'next';
 
@@ -76,7 +77,11 @@ export default async function ProductDetailPage({ params }: Props) {
               <p className="text-muted-foreground">{product.description}</p>
             </div>
             
-            <Button size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground font-bold text-base">Add to Cart</Button>
+            <Button size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground font-bold text-base" asChild>
+              <Link href="https://discord.gg/ZzzBTJy8sK" target="_blank" rel="noopener noreferrer">
+                Buy Now
+              </Link>
+            </Button>
             
             <Separator />
 
