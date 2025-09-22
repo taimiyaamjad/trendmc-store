@@ -5,27 +5,27 @@ import { Product, Category, Review } from './types';
 // Categories are still local for now
 const categories: Category[] = [
     {
-      id: 'pixel-art-kits',
-      name: 'Pixel Art Kits',
-      description: 'Create your own 8-bit masterpieces with our all-in-one kits.',
+      id: 'ranks',
+      name: 'Ranks',
+      description: 'Purchase ranks to gain special perks and abilities on the server.',
       image: 'cat-1',
     },
     {
-      id: 'synthwave-desk-mats',
-      name: 'Synthwave Desk Mats',
-      description: 'Ride the retro-futuristic wave with our vibrant desk mats.',
+      id: 'keys',
+      name: 'Keys',
+      description: 'Buy keys to unlock rare and exclusive loot from in-game crates.',
       image: 'cat-2',
     },
     {
-      id: 'ar-figurines',
-      name: 'AR Figurines',
-      description: 'Bring digital characters to life right on your desk.',
+      id: 'cosmetics',
+      name: 'Cosmetics',
+      description: 'Customize your appearance with unique hats, pets, and effects.',
       image: 'cat-3',
     },
     {
-      id: 'glitch-art-prints',
-      name: 'Glitch Art Prints',
-      description: 'Decorate your space with the beauty of digital imperfections.',
+      id: 'boosters',
+      name: 'Boosters',
+      description: 'Activate personal or global boosters for XP, money, and more.',
       image: 'cat-4',
     },
   ];

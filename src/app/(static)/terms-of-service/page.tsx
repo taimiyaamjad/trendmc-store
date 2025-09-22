@@ -12,17 +12,17 @@ export default function TermsOfServicePage() {
 
       <h2>1. Agreement to Terms</h2>
       <p>
-        By accessing or using our website and services, you agree to be bound by these Terms of Service. If you disagree with any part of the terms, then you may not access the service.
+        By accessing or using our website and purchasing items, you agree to be bound by these Terms of Service. If you disagree with any part of the terms, then you may not access the service.
       </p>
 
       <h2>2. Products and Services</h2>
       <p>
-        We reserve the right to modify or discontinue products at any time without notice. Prices for our products are subject to change without notice. We shall not be liable to you or to any third-party for any modification, price change, suspension, or discontinuance of the service.
+        We reserve the right to modify or discontinue packages at any time without notice. Prices for our products are subject to change without notice. We shall not be liable to you or to any third-party for any modification, price change, suspension, or discontinuance of the service. All purchases are for virtual items for use on the TrendMC Minecraft server.
       </p>
 
       <h2>3. Accounts</h2>
       <p>
-        When you create an account with us, you must provide us information that is accurate, complete, and current at all times. Failure to do so constitutes a breach of the Terms, which may result in immediate termination of your account on our service.
+        You are responsible for maintaining the confidentiality of your Minecraft account and password. You agree to accept responsibility for all activities that occur under your account.
       </p>
 
       <h2>4. Intellectual Property</h2>

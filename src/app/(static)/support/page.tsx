@@ -13,17 +13,17 @@ export default function SupportPage() {
       </p>
 
       <h2>Frequently Asked Questions</h2>
-      <h3>How do I track my order?</h3>
+      <h3>How long does it take to receive my purchase?</h3>
       <p>
-        Once your order has shipped, you will receive an email with a tracking number and a link to the carrier's website. You can use this to track the status of your delivery.
+        Most purchases are processed automatically and should appear in-game within 5-15 minutes. If you have not received your items after this time, please contact support.
       </p>
-      <h3>What is your return policy?</h3>
+      <h3>What is your refund policy?</h3>
       <p>
-        We offer a 30-day return policy for most items. Please see our full <a href="/refund-policy">Refund Policy</a> for details on eligibility and how to initiate a return.
+        All purchases are final and non-refundable. Please see our full <a href="/refund-policy">Refund Policy</a> for details. Attempting a chargeback will result in a permanent ban from the server.
       </p>
-      <h3>Do you ship internationally?</h3>
+      <h3>I didn't receive what I purchased.</h3>
       <p>
-        Currently, we ship to a select number of countries. Shipping options and costs will be calculated at checkout based on your destination.
+        Please contact us with your Minecraft username, the package you purchased, and proof of purchase (transaction ID). We will investigate the issue and ensure you receive your items.
       </p>
 
       <h2>Contact Us</h2>
@@ -32,6 +32,7 @@ export default function SupportPage() {
       </p>
       <ul>
         <li><strong>Email:</strong> <a href="mailto:support@trendmc.fun">support@trendmc.fun</a></li>
+        <li><strong>Discord:</strong> <a href="https://discord.gg/ZzzBTJy8sK" target="_blank" rel="noopener noreferrer">Join our Discord</a> for faster support.</li>
         <li><strong>Hours:</strong> Monday - Friday, 9:00 AM - 5:00 PM (EST)</li>
       </ul>
       <p>

@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   if (!product) {
     return {
-      title: 'Product Not Found',
+      title: 'Package Not Found',
     };
   }
 
@@ -79,14 +79,14 @@ export default async function ProductDetailPage({ params }: Props) {
             
             <Button size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground font-bold text-base" asChild>
               <Link href="https://discord.gg/ZzzBTJy8sK" target="_blank" rel="noopener noreferrer">
-                Buy Now
+                Purchase
               </Link>
             </Button>
             
             <Separator />
 
             <div>
-              <h2 className="text-xl font-bold font-headline mb-4">Product Details</h2>
+              <h2 className="text-xl font-bold font-headline mb-4">Package Details</h2>
               <p className="text-muted-foreground whitespace-pre-wrap">{product.longDescription}</p>
             </div>
 

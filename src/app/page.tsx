@@ -4,8 +4,9 @@ import Image from 'next/image';
 import Link from 'next/link';
 import {
   Coins,
-  Swords,
-  Shield,
+  Key,
+  Sparkles,
+  Zap,
   Gift,
 } from 'lucide-react';
 import { motion } from 'framer-motion';
@@ -27,24 +28,24 @@ import { Skeleton } from '@/components/ui/skeleton';
 
 const categories = [
   {
-    name: 'Pixel Art Kits',
+    name: 'Ranks',
     icon: Coins,
-    href: '/products?category=pixel-art-kits',
+    href: '/products?category=ranks',
   },
   {
-    name: 'AR Figurines',
-    icon: Swords,
-    href: '/products?category=ar-figurines',
+    name: 'Keys',
+    icon: Key,
+    href: '/products?category=keys',
   },
   {
-    name: 'Synthwave Desk Mats',
-    icon: Coins,
-    href: '/products?category=synthwave-desk-mats',
+    name: 'Cosmetics',
+    icon: Sparkles,
+    href: '/products?category=cosmetics',
   },
   {
-    name: 'Glitch Art Prints',
-    icon: Shield,
-    href: '/products?category=glitch-art-prints',
+    name: 'Boosters',
+    icon: Zap,
+    href: '/products?category=boosters',
   },
 ];
 
@@ -84,11 +85,11 @@ export default function HomePage() {
         >
           <Logo className="text-6xl" />
           <p className="text-xl text-muted-foreground max-w-2xl">
-            Discover the latest trends in creative tech, generative art, and digital craftsmanship.
+            Welcome to the official store for the TrendMC Minecraft Server.
           </p>
           <div className="flex gap-4 mt-4">
             <Button asChild size="lg">
-              <Link href="/products">Explore Products</Link>
+              <Link href="/products">Explore Packages</Link>
             </Button>
             <Button asChild variant="secondary" size="lg">
               <Link href="/categories">Browse Categories</Link>
@@ -134,7 +135,7 @@ export default function HomePage() {
           <main className="col-span-1 md:col-span-3">
             <section className="mb-12">
               <h2 className="text-primary font-bold tracking-widest text-sm mb-4 uppercase">
-                Featured Products
+                Featured Packages
               </h2>
               {isLoading ? (
                 <div className="grid grid-cols-1 gap-4">
@@ -189,7 +190,7 @@ export default function HomePage() {
                 </div>
               ) : (
                 <div className="p-6 border rounded-lg bg-card/50 text-center text-muted-foreground">
-                  No featured products yet. Add some in the admin panel!
+                  No featured packages yet. Add some in the admin panel!
                 </div>
               )}
             </section>
@@ -197,28 +198,28 @@ export default function HomePage() {
             <section className="space-y-8 text-muted-foreground">
                 <div className="p-6 border rounded-lg bg-card/50">
                     <h3 className="font-bold text-primary tracking-wider mb-2">WELCOME TO THE OFFICIAL TrendMC STORE</h3>
-                    <p>TrendMC is your destination for cutting-edge creative tools and digital art. Items can be purchased here to enhance your creative workflow and inspire your next project.</p>
-                    <p className="mt-2">To begin, please select a category from the sidebar or explore our featured products.</p>
+                    <p>This is the place to enhance your in-game experience. We offer ranks, items, and other perks to make your time on TrendMC even better.</p>
+                    <p className="mt-2">To begin, please select a category from the sidebar or explore our featured packages.</p>
                 </div>
                  <div className="p-6 border rounded-lg bg-card/50">
                     <h3 className="font-bold text-primary tracking-wider mb-2">SUPPORT</h3>
-                    <p>Need any questions answered before checkout? Our team is here to help. Visit our <Link href="/support" className="text-primary hover:underline">Support Page</Link> for FAQs and contact information. For payment support, submit a support ticket via our support email.</p>
+                    <p>Have any questions before checkout? Our team is here to help. Visit our <Link href="/support" className="text-primary hover:underline">Support Page</Link> for FAQs and contact information. For payment support, submit a support ticket via our support email.</p>
                 </div>
                  <div className="p-6 border rounded-lg bg-card/50">
                     <h3 className="font-bold text-primary tracking-wider mb-2">REFUND POLICY</h3>
-                    <p>All payments are final and non-refundable for digital goods. For physical products, please refer to our <Link href="/refund-policy" className="text-primary hover:underline">Refund Policy</Link>. Attempting a chargeback will result in a permanent ban from our store.</p>
+                    <p>All payments are final and non-refundable. Please refer to our <Link href="/refund-policy" className="text-primary hover:underline">Refund Policy</Link> for more details. Attempting a chargeback will result in a permanent ban from our server and store.</p>
                 </div>
             </section>
             
             <section className="mt-12">
                 <Card className="bg-card/80">
                     <CardHeader>
-                        <CardTitle className="text-primary text-sm font-bold tracking-widest uppercase flex items-center gap-2"><Gift className="h-5 w-5" /> Giftcard Balance</CardTitle>
+                        <CardTitle className="text-primary text-sm font-bold tracking-widest uppercase flex items-center gap-2"><Gift className="h-5 w-5" /> Redeem Code</CardTitle>
                     </CardHeader>
                     <CardContent>
                         <div className="flex gap-2">
-                            <Input placeholder="Enter Gift Card Code" className="bg-background/50 border-secondary" />
-                            <Button>Check Balance</Button>
+                            <Input placeholder="Enter Gift Card or Coupon Code" className="bg-background/50 border-secondary" />
+                            <Button>Redeem</Button>
                         </div>
                     </CardContent>
                 </Card>
