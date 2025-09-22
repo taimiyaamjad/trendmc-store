@@ -4,7 +4,7 @@ import { AuthProvider, useAuth } from '@/contexts/auth-context';
 import { useRouter } from 'next/navigation';
 import { useEffect } from 'react';
 import { Sidebar, SidebarProvider, SidebarHeader, SidebarContent, SidebarMenu, SidebarMenuItem, SidebarMenuButton, SidebarInset } from '@/components/ui/sidebar';
-import { Home, Package, LogOut } from 'lucide-react';
+import { Home, Package, LogOut, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { signOut } from 'firebase/auth';
 import { auth } from '@/lib/firebase';
@@ -25,7 +25,11 @@ function AdminLayoutContent({
     }, [user, loading, router]);
 
     if (loading || !user) {
-        return null; // Or a loading spinner
+        return (
+            <div className="flex min-h-screen items-center justify-center">
+                <Loader2 className="h-8 w-8 animate-spin" />
+            </div>
+        );
     }
 
     const handleLogout = async () => {
