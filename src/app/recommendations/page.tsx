@@ -51,7 +51,7 @@ export default function RecommendationsPage() {
           <CardTitle className="text-3xl font-bold font-headline">AI Product Recommendations</CardTitle>
           <CardDescription className="text-lg">
             Get product suggestions tailored just for you based on your recent activity.
-          </d_CardDescription>
+          </CardDescription>
         </CardHeader>
         <CardContent className="flex flex-col items-center gap-6">
           {history.length > 0 ? (
