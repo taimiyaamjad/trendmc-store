@@ -22,7 +22,7 @@ export default function RefundPolicyPage() {
 
       <h2>3. Process for Returns</h2>
       <p>
-        To initiate a return, please contact our support team at support@trendmc.com with your order number and reason for the return. We will provide you with instructions on how to send back your item. You will be responsible for paying for your own shipping costs for returning your item.
+        To initiate a return, please contact our support team at support@trendmc.fun with your order number and reason for the return. We will provide you with instructions on how to send back your item. You will be responsible for paying for your own shipping costs for returning your item.
       </p>
 
       <h2>4. Refunds</h2>
@@ -32,7 +32,7 @@ export default function RefundPolicyPage() {
 
       <h2>5. Exchanges</h2>
       <p>
-        We only replace items if they are defective or damaged. If you need to exchange it for the same item, send us an email at support@trendmc.com.
+        We only replace items if they are defective or damaged. If you need to exchange it for the same item, send us an email at support@trendmc.fun.
       </p>
     </>
   );

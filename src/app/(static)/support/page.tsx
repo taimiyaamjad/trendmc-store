@@ -31,7 +31,7 @@ export default function SupportPage() {
         If you can't find the answer you're looking for, please don't hesitate to reach out.
       </p>
       <ul>
-        <li><strong>Email:</strong> <a href="mailto:support@trendmc.com">support@trendmc.com</a></li>
+        <li><strong>Email:</strong> <a href="mailto:support@trendmc.fun">support@trendmc.fun</a></li>
         <li><strong>Hours:</strong> Monday - Friday, 9:00 AM - 5:00 PM (EST)</li>
       </ul>
       <p>
