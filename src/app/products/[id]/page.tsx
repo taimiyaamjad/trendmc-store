@@ -6,7 +6,6 @@ import { Metadata } from 'next';
 
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
-import { getImageById } from '@/lib/image-helpers';
 import TrackView from './track-view';
 
 type Props = {
@@ -49,7 +48,7 @@ export default async function ProductDetailPage({ params }: Props) {
     notFound();
   }
   
-  const productImages = product.images.map(id => getImageById(id));
+  const productImages = product.images;
 
   return (
     <>
@@ -57,15 +56,14 @@ export default async function ProductDetailPage({ params }: Props) {
       <div className="container mx-auto px-4 py-12">
         <div className="grid md:grid-cols-2 gap-8 lg:gap-12">
           <div className="grid grid-cols-1 gap-4">
-            {productImages.map(img => (
-              <div key={img.id} className="aspect-square relative w-full overflow-hidden rounded-lg shadow-lg">
+            {productImages.map((imgUrl, index) => (
+              <div key={index} className="aspect-square relative w-full overflow-hidden rounded-lg shadow-lg">
                 <Image
-                  src={img.imageUrl}
-                  alt={img.description}
+                  src={imgUrl}
+                  alt={`${product.name} image ${index + 1}`}
                   fill
                   className="object-cover"
                   sizes="(max-width: 768px) 100vw, 50vw"
-                  data-ai-hint={img.imageHint}
                 />
               </div>
             ))}

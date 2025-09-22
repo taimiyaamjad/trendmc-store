@@ -23,7 +23,7 @@ const productSchema = z.object({
   longDescription: z.string().optional(),
   price: z.coerce.number().min(0.01, 'Price must be greater than 0'),
   category: z.string().min(1, 'Category is required'),
-  images: z.array(z.string()).min(1, 'At least one image is required'),
+  images: z.array(z.string().url('Must be a valid URL')).min(1, 'At least one image URL is required'),
 });
 
 type ProductFormValues = z.infer<typeof productSchema>;
@@ -165,16 +165,16 @@ export default function NewProductPage() {
                 name="images"
                 render={({ field }) => (
                     <FormItem>
-                        <FormLabel>Image IDs</FormLabel>
+                        <FormLabel>Image URLs</FormLabel>
                         <FormControl>
                             <Input 
-                                placeholder="e.g. product-1, product-2"
+                                placeholder="https://example.com/image1.png, https://..."
                                 value={Array.isArray(field.value) ? field.value.join(', ') : ''}
                                 onChange={(e) => field.onChange(e.target.value.split(',').map(s => s.trim()).filter(Boolean))}
                             />
                         </FormControl>
                          <FormDescriptionComponent>
-                            Comma-separated list of image IDs from placeholder-images.json.
+                            Comma-separated list of image URLs.
                         </FormDescriptionComponent>
                         <FormMessage />
                     </FormItem>

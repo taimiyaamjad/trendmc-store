@@ -13,14 +13,13 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { Product } from '@/lib/types';
-import { getImageById } from '@/lib/image-helpers';
 
 interface ProductCardProps {
   product: Product;
 }
 
 export function ProductCard({ product }: ProductCardProps) {
-  const primaryImage = getImageById(product.images[0]);
+  const primaryImage = product.images[0];
   
   return (
     <motion.div
@@ -34,12 +33,11 @@ export function ProductCard({ product }: ProductCardProps) {
           <CardHeader className="p-0">
             <div className="aspect-square relative w-full">
               <Image
-                src={primaryImage.imageUrl}
-                alt={primaryImage.description}
+                src={primaryImage}
+                alt={product.name}
                 fill
                 className="object-cover"
                 sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                data-ai-hint={primaryImage.imageHint}
               />
             </div>
           </CardHeader>

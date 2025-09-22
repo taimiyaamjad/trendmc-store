@@ -151,7 +151,6 @@ export default function HomePage() {
               ) : featuredProducts.length > 0 ? (
                 <div className="grid grid-cols-1 gap-4">
                   {featuredProducts.map((product, i) => {
-                    const image = getImageById(product.images[0]);
                     return (
                       <motion.div
                         key={product.id}
@@ -167,12 +166,11 @@ export default function HomePage() {
                               className="flex items-center gap-6 p-4"
                             >
                               <Image
-                                src={image.imageUrl}
+                                src={product.images[0]}
                                 alt={product.name}
                                 width={80}
                                 height={80}
-                                className="rounded-md"
-                                data-ai-hint={image.imageHint}
+                                className="rounded-md object-cover"
                               />
                               <div className="flex-1">
                                 <h3 className="font-bold text-lg text-white">
