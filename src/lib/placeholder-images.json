@@ -1,3 +1,130 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-1",
+      "description": "Abstract geometric shapes in vibrant colors",
+      "imageUrl": "https://picsum.photos/seed/h1/1600/900",
+      "imageHint": "abstract geometric"
+    },
+    {
+      "id": "product-1-1",
+      "description": "A pixelated hero character made of blocks",
+      "imageUrl": "https://picsum.photos/seed/p11/600/600",
+      "imageHint": "pixel art"
+    },
+    {
+      "id": "product-1-2",
+      "description": "Close up of a pixel art kit in action",
+      "imageUrl": "https://picsum.photos/seed/p12/600/600",
+      "imageHint": "pixel art"
+    },
+    {
+      "id": "product-2-1",
+      "description": "A fantasy landscape made of pixel blocks",
+      "imageUrl": "https://picsum.photos/seed/p21/600/600",
+      "imageHint": "pixelated landscape"
+    },
+    {
+      "id": "product-2-2",
+      "description": "A set of various colored pixel blocks",
+      "imageUrl": "https://picsum.photos/seed/p22/600/600",
+      "imageHint": "colored blocks"
+    },
+    {
+      "id": "product-3-1",
+      "description": "A desk mat with a neon grid and sunset design",
+      "imageUrl": "https://picsum.photos/seed/p31/600/600",
+      "imageHint": "synthwave desk"
+    },
+    {
+      "id": "product-3-2",
+      "description": "A keyboard and mouse on a synthwave desk mat",
+      "imageUrl": "https://picsum.photos/seed/p32/600/600",
+      "imageHint": "desk setup"
+    },
+    {
+      "id": "product-4-1",
+      "description": "A desk mat with a futuristic cityscape",
+      "imageUrl": "https://picsum.photos/seed/p41/600/600",
+      "imageHint": "cyberpunk city"
+    },
+    {
+      "id": "product-4-2",
+      "description": "Detail of a neon city on a desk mat",
+      "imageUrl": "https://picsum.photos/seed/p42/600/600",
+      "imageHint": "neon city"
+    },
+    {
+      "id": "product-5-1",
+      "description": "A holographic dragon figurine on a stand",
+      "imageUrl": "https://picsum.photos/seed/p51/600/600",
+      "imageHint": "hologram figure"
+    },
+    {
+      "id": "product-5-2",
+      "description": "A glowing holographic figure in a dark room",
+      "imageUrl": "https://picsum.photos/seed/p52/600/600",
+      "imageHint": "glowing figure"
+    },
+    {
+      "id": "product-6-1",
+      "description": "An augmented reality robot seen through a phone",
+      "imageUrl": "https://picsum.photos/seed/p61/600/600",
+      "imageHint": "augmented reality"
+    },
+    {
+      "id": "product-6-2",
+      "description": "Multiple AR figures interacting on a table",
+      "imageUrl": "https://picsum.photos/seed/p62/600/600",
+      "imageHint": "AR robot"
+    },
+    {
+      "id": "product-7-1",
+      "description": "A colorful glitch art print of a face",
+      "imageUrl": "https://picsum.photos/seed/p71/600/600",
+      "imageHint": "glitch art"
+    },
+    {
+      "id": "product-7-2",
+      "description": "A framed glitch art print on a wall",
+      "imageUrl": "https://picsum.photos/seed/p72/600/600",
+      "imageHint": "art print"
+    },
+    {
+      "id": "product-8-1",
+      "description": "An abstract print with distorted digital patterns",
+      "imageUrl": "https://picsum.photos/seed/p81/600/600",
+      "imageHint": "abstract pattern"
+    },
+    {
+      "id": "product-8-2",
+      "description": "A collection of various glitch art prints",
+      "imageUrl": "https://picsum.photos/seed/p82/600/600",
+      "imageHint": "art collection"
+    },
+    {
+      "id": "cat-1",
+      "description": "Pixel Art Kits category image",
+      "imageUrl": "https://picsum.photos/seed/c1/400/300",
+      "imageHint": "pixel art"
+    },
+    {
+      "id": "cat-2",
+      "description": "Synthwave Desk Mats category image",
+      "imageUrl": "https://picsum.photos/seed/c2/400/300",
+      "imageHint": "synthwave aesthetic"
+    },
+    {
+      "id": "cat-3",
+      "description": "AR Figurines category image",
+      "imageUrl": "https://picsum.photos/seed/c3/400/300",
+      "imageHint": "augmented reality"
+    },
+    {
+      "id": "cat-4",
+      "description": "Glitch Art Prints category image",
+      "imageUrl": "https://picsum.photos/seed/c4/400/300",
+      "imageHint": "glitch art"
+    }
+  ]
 }
