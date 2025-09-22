@@ -1,3 +1,4 @@
+
 'use client';
 
 import { AuthProvider, useAuth } from '@/contexts/auth-context';
