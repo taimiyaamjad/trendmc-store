@@ -2,19 +2,11 @@
 
 import { useState, useEffect } from 'react';
 import { Wand2, Loader2, History } from 'lucide-react';
-import { Metadata } from 'next';
 
 import { getProductRecommendations } from '@/ai/flows/product-recommendations-based-on-history';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
-
-// Note: Metadata export is for static analysis and won't work in a 'use client' file.
-// For dynamic titles in client components, you'd typically use a useEffect to set document.title.
-// However, we can keep it here to inform static generation if this were a server component.
-export const metadata: Metadata = {
-  title: 'AI Recommendations | TrendMC Store',
-};
 
 export default function RecommendationsPage() {
   const [history, setHistory] = useState<string[]>([]);
@@ -23,6 +15,7 @@ export default function RecommendationsPage() {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
+    document.title = 'AI Recommendations | TrendMC Store';
     try {
       const storedHistory = JSON.parse(localStorage.getItem('browsingHistory') || '[]');
       setHistory(storedHistory);
@@ -58,7 +51,7 @@ export default function RecommendationsPage() {
           <CardTitle className="text-3xl font-bold font-headline">AI Product Recommendations</CardTitle>
           <CardDescription className="text-lg">
             Get product suggestions tailored just for you based on your recent activity.
-          </CardDescription>
+          </d_CardDescription>
         </CardHeader>
         <CardContent className="flex flex-col items-center gap-6">
           {history.length > 0 ? (
