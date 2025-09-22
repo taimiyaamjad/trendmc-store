@@ -42,25 +42,28 @@ export async function getProducts(options?: { category?: string }): Promise<Prod
 }
 
 export async function getProductById(id: string): Promise<Product | undefined> {
-    const productDoc = doc(db, 'products', id);
-    const productSnap = await getDoc(productDoc);
+    if (!id) return undefined;
+    const productDocRef = doc(db, 'products', id);
+    const productSnap = await getDoc(productDocRef);
     if (productSnap.exists()) {
         return { id: productSnap.id, ...productSnap.data() } as Product;
     }
     return undefined;
 }
 
-export async function addProduct(product: Omit<Product, 'id' | 'reviews'>): Promise<string> {
+export async function addProduct(product: Omit<Product, 'id' | 'reviews' | 'createdAt'>): Promise<string> {
     const productsCol = collection(db, 'products');
-    const docRef = await addDoc(productsCol, { 
+    const newProduct = { 
         ...product, 
+        longDescription: product.longDescription || '',
         reviews: [],
         createdAt: Timestamp.now() 
-    });
+    };
+    const docRef = await addDoc(productsCol, newProduct);
     return docRef.id;
 }
 
-export async function updateProduct(id: string, product: Partial<Product>): Promise<void> {
+export async function updateProduct(id: string, product: Partial<Omit<Product, 'id' | 'createdAt'>>): Promise<void> {
     const productDoc = doc(db, 'products', id);
     await updateDoc(productDoc, product);
 }
@@ -71,14 +74,16 @@ export async function deleteProduct(id: string): Promise<void> {
 }
 
 export async function getCategories(): Promise<Category[]> {
+  // In a real app, this would fetch from Firestore as well
   return new Promise((resolve) => {
     setTimeout(() => {
       resolve(categories);
-    }, 200);
+    }, 500); // Simulate network delay
   });
 }
 
 export async function getCategoryById(id: string): Promise<Category | undefined> {
+    // In a real app, this would fetch from Firestore
     return new Promise((resolve) => {
     setTimeout(() => {
       resolve(categories.find(c => c.id === id));

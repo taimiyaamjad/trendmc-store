@@ -1,26 +1,26 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage, FormDescription as FormDescriptionComponent } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { addProduct, getCategories } from '@/lib/data';
 import { useToast } from '@/hooks/use-toast';
-import { useEffect } from 'react';
 import { Category } from '@/lib/types';
+import { Loader2 } from 'lucide-react';
 
 const productSchema = z.object({
   name: z.string().min(1, 'Name is required'),
-  description: z.string().min(1, 'Description is required'),
-  longDescription: z.string().min(1, 'Long description is required'),
+  description: z.string().min(1, 'Short description is required'),
+  longDescription: z.string().optional(),
   price: z.coerce.number().min(0.01, 'Price must be greater than 0'),
   category: z.string().min(1, 'Category is required'),
   images: z.array(z.string()).min(1, 'At least one image is required'),
@@ -31,8 +31,9 @@ type ProductFormValues = z.infer<typeof productSchema>;
 export default function NewProductPage() {
   const router = useRouter();
   const { toast } = useToast();
-  const [isLoading, setIsLoading] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [categories, setCategories] = useState<Category[]>([]);
+  const [isCategoriesLoading, setIsCategoriesLoading] = useState(true);
 
   const form = useForm<ProductFormValues>({
     resolver: zodResolver(productSchema),
@@ -48,22 +49,29 @@ export default function NewProductPage() {
 
   useEffect(() => {
     const fetchCategories = async () => {
-        const cats = await getCategories();
-        setCategories(cats);
+        setIsCategoriesLoading(true);
+        try {
+            const cats = await getCategories();
+            setCategories(cats);
+        } catch (error) {
+            toast({ title: 'Error', description: 'Could not load categories.', variant: 'destructive'})
+        } finally {
+            setIsCategoriesLoading(false);
+        }
     }
     fetchCategories();
-  }, [])
+  }, [toast])
 
   const onSubmit = async (data: ProductFormValues) => {
-    setIsLoading(true);
+    setIsSubmitting(true);
     try {
       await addProduct(data);
       toast({ title: 'Product Created', description: 'The new product has been added successfully.' });
       router.push('/admin/products');
+      router.refresh(); 
     } catch (error) {
       toast({ title: 'Error', description: 'Failed to create product.', variant: 'destructive' });
-    } finally {
-      setIsLoading(false);
+      setIsSubmitting(false);
     }
   };
 
@@ -71,6 +79,7 @@ export default function NewProductPage() {
     <Card>
       <CardHeader>
         <CardTitle>Add New Product</CardTitle>
+        <CardDescription>Fill out the form below to add a new product to your store.</CardDescription>
       </CardHeader>
       <CardContent>
         <Form {...form}>
@@ -95,7 +104,7 @@ export default function NewProductPage() {
                 <FormItem>
                   <FormLabel>Short Description</FormLabel>
                   <FormControl>
-                    <Textarea placeholder="A short, catchy description" {...field} />
+                    <Textarea placeholder="A short, catchy summary that appears in product listings." {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -106,9 +115,9 @@ export default function NewProductPage() {
               name="longDescription"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Long Description</FormLabel>
+                  <FormLabel>Long Description (Optional)</FormLabel>
                   <FormControl>
-                    <Textarea placeholder="A detailed description of the product" {...field} rows={5} />
+                    <Textarea placeholder="A detailed description for the product page. Supports Markdown." {...field} rows={5} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -134,10 +143,10 @@ export default function NewProductPage() {
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>Category</FormLabel>
-                    <Select onValueChange={field.onChange} defaultValue={field.value}>
+                    <Select onValueChange={field.onChange} defaultValue={field.value} disabled={isCategoriesLoading}>
                         <FormControl>
                             <SelectTrigger>
-                                <SelectValue placeholder="Select a category" />
+                                <SelectValue placeholder={isCategoriesLoading ? "Loading..." : "Select a category"} />
                             </SelectTrigger>
                         </FormControl>
                         <SelectContent>
@@ -158,19 +167,25 @@ export default function NewProductPage() {
                     <FormItem>
                         <FormLabel>Image IDs</FormLabel>
                         <FormControl>
-                            {/* For now, we'll just take a comma-separated list of image IDs from placeholder-images.json */}
                             <Input 
-                                placeholder="e.g. product-1-1,product-1-2"
-                                onChange={(e) => field.onChange(e.target.value.split(',').map(s => s.trim()))}
+                                placeholder="e.g. product-1, product-2"
+                                value={Array.isArray(field.value) ? field.value.join(', ') : ''}
+                                onChange={(e) => field.onChange(e.target.value.split(',').map(s => s.trim()).filter(Boolean))}
                             />
                         </FormControl>
+                         <FormDescriptionComponent>
+                            Comma-separated list of image IDs from placeholder-images.json.
+                        </FormDescriptionComponent>
                         <FormMessage />
                     </FormItem>
                 )}
              />
             <div className="flex justify-end gap-2">
-                <Button type="button" variant="outline" onClick={() => router.back()}>Cancel</Button>
-                <Button type="submit" disabled={isLoading}>{isLoading ? 'Creating...' : 'Create Product'}</Button>
+                <Button type="button" variant="outline" onClick={() => router.back()} disabled={isSubmitting}>Cancel</Button>
+                <Button type="submit" disabled={isSubmitting}>
+                    {isSubmitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                    {isSubmitting ? 'Creating...' : 'Create Product'}
+                </Button>
             </div>
           </form>
         </Form>

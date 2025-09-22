@@ -5,26 +5,45 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { deleteProduct, getProducts } from '@/lib/data';
-import { Product } from '@/lib/types';
-import { PlusCircle, MoreHorizontal, Trash2, Edit } from 'lucide-react';
+import { deleteProduct, getProducts, getCategories } from '@/lib/data';
+import { Product, Category } from '@/lib/types';
+import { PlusCircle, MoreHorizontal, Trash2, Edit, Loader2 } from 'lucide-react';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { useToast } from '@/hooks/use-toast';
+import { Skeleton } from '@/components/ui/skeleton';
 
 export default function AdminProductsPage() {
   const [products, setProducts] = useState<Product[]>([]);
+  const [categories, setCategories] = useState<Record<string, string>>({});
   const [isLoading, setIsLoading] = useState(true);
   const { toast } = useToast();
 
-  const fetchProducts = async () => {
+  const fetchProductsAndCategories = async () => {
     setIsLoading(true);
-    const productsData = await getProducts();
-    setProducts(productsData);
-    setIsLoading(false);
+    try {
+      const [productsData, categoriesData] = await Promise.all([
+        getProducts(),
+        getCategories()
+      ]);
+      
+      const categoryMap = categoriesData.reduce((acc, cat) => {
+        acc[cat.id] = cat.name;
+        return acc;
+      }, {} as Record<string, string>);
+
+      const sortedProducts = productsData.sort((a, b) => (b.createdAt?.seconds ?? 0) - (a.createdAt?.seconds ?? 0));
+
+      setProducts(sortedProducts);
+      setCategories(categoryMap);
+    } catch (error) {
+       toast({ title: 'Error', description: 'Failed to fetch data.', variant: 'destructive' });
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   useEffect(() => {
-    fetchProducts();
+    fetchProductsAndCategories();
   }, []);
 
   const handleDelete = async (id: string) => {
@@ -32,7 +51,7 @@ export default function AdminProductsPage() {
       try {
         await deleteProduct(id);
         toast({ title: 'Product Deleted', description: 'The product has been successfully deleted.' });
-        fetchProducts(); // Refresh list
+        fetchProductsAndCategories(); // Refresh list
       } catch (error) {
         toast({ title: 'Error', description: 'Failed to delete product.', variant: 'destructive' });
       }
@@ -62,14 +81,19 @@ export default function AdminProductsPage() {
           </TableHeader>
           <TableBody>
             {isLoading ? (
-              <TableRow>
-                <TableCell colSpan={4} className="text-center">Loading...</TableCell>
-              </TableRow>
+               Array.from({ length: 5 }).map((_, i) => (
+                  <TableRow key={i}>
+                    <TableCell><Skeleton className="h-5 w-3/4" /></TableCell>
+                    <TableCell><Skeleton className="h-5 w-1/4" /></TableCell>
+                    <TableCell><Skeleton className="h-5 w-1/2" /></TableCell>
+                    <TableCell className="text-right"><Skeleton className="h-8 w-8 ml-auto" /></TableCell>
+                  </TableRow>
+                ))
             ) : products.length > 0 ? (
               products.map((product) => (
                 <TableRow key={product.id}>
                   <TableCell className="font-medium">{product.name}</TableCell>
-                  <TableCell>{product.category}</TableCell>
+                  <TableCell>{categories[product.category] || product.category}</TableCell>
                   <TableCell>${product.price.toFixed(2)}</TableCell>
                   <TableCell className="text-right">
                     <DropdownMenu>
@@ -86,7 +110,7 @@ export default function AdminProductsPage() {
                             Edit
                           </Link>
                         </DropdownMenuItem>
-                        <DropdownMenuItem onClick={() => handleDelete(product.id)} className="text-destructive">
+                        <DropdownMenuItem onClick={() => handleDelete(product.id)} className="text-destructive focus:text-destructive focus:bg-destructive/10">
                           <Trash2 className="mr-2 h-4 w-4" />
                           Delete
                         </DropdownMenuItem>
@@ -97,7 +121,7 @@ export default function AdminProductsPage() {
               ))
             ) : (
               <TableRow>
-                <TableCell colSpan={4} className="text-center">
+                <TableCell colSpan={4} className="text-center h-24">
                   No products found.
                 </TableCell>
               </TableRow>
