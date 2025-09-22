@@ -4,24 +4,18 @@ import Image from 'next/image';
 import Link from 'next/link';
 import {
   Coins,
-  Gem,
   Swords,
   Shield,
   Gift,
-  Server,
-  ChevronRight,
 } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 import { getProducts } from '@/lib/data';
 import { Button } from '@/components/ui/button';
-import { ProductCard } from '@/components/product-card';
 import { getImageById } from '@/lib/image-helpers';
 import {
   Card,
   CardContent,
-  CardDescription,
-  CardFooter,
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
@@ -154,7 +148,7 @@ export default function HomePage() {
                     </div>
                   ))}
                 </div>
-              ) : (
+              ) : featuredProducts.length > 0 ? (
                 <div className="grid grid-cols-1 gap-4">
                   {featuredProducts.map((product, i) => {
                     const image = getImageById(product.images[0]);
@@ -194,6 +188,10 @@ export default function HomePage() {
                       </motion.div>
                     );
                   })}
+                </div>
+              ) : (
+                <div className="p-6 border rounded-lg bg-card/50 text-center text-muted-foreground">
+                  No featured products yet. Add some in the admin panel!
                 </div>
               )}
             </section>

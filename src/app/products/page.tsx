@@ -118,11 +118,18 @@ function ProductsPageContent() {
             </div>
           ))}
         </div>
-      ) : (
+      ) : filteredAndSortedProducts.length > 0 ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
           {filteredAndSortedProducts.map(product => (
             <ProductCard key={product.id} product={product} />
           ))}
+        </div>
+      ) : (
+         <div className="text-center col-span-full py-16">
+            <h2 className="text-2xl font-semibold mb-2">No Products Found</h2>
+            <p className="text-muted-foreground">
+                There are no products in this category yet.
+            </p>
         </div>
       )}
     </div>

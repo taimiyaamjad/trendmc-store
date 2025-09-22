@@ -92,7 +92,7 @@ export default async function ProductDetailPage({ params }: Props) {
             <div>
               <h2 className="text-xl font-bold font-headline mb-4">Customer Reviews</h2>
               <div className="space-y-6">
-                {product.reviews.length > 0 ? (
+                {product.reviews && product.reviews.length > 0 ? (
                   product.reviews.map(review => (
                     <div key={review.id} className="flex gap-4">
                       <UserCircle className="w-10 h-10 text-muted-foreground" />
