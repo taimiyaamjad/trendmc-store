@@ -104,7 +104,7 @@ export default function AdminDashboardPage() {
                 recentProducts.map((product) => (
                   <TableRow key={product.id}>
                     <TableCell className="font-medium">{product.name}</TableCell>
-                    <TableCell>${product.price.toFixed(2)}</TableCell>
+                    <TableCell>${Number(product.price).toFixed(2)}</TableCell>
                     <TableCell className="text-right">
                       <Button asChild variant="outline" size="sm">
                         <Link href={`/admin/products/edit/${product.id}`}>

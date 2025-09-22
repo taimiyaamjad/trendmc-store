@@ -10,7 +10,7 @@
     --card-foreground: 240 5% 90%;
     --popover: 240 10% 15%;
     --popover-foreground: 240 5% 90%;
-    --primary: 40 90% 60%;
+    --primary: 200 90% 60%;
     --primary-foreground: 240 10% 10%;
     --secondary: 240 10% 20%;
     --secondary-foreground: 240 5% 90%;
@@ -22,7 +22,7 @@
     --destructive-foreground: 0 0% 100%;
     --border: 240 10% 25%;
     --input: 240 10% 25%;
-    --ring: 40 90% 60%;
+    --ring: 200 90% 60%;
     --radius: 0.5rem;
   }
   .dark {
@@ -32,7 +32,7 @@
     --card-foreground: 240 5% 90%;
     --popover: 240 10% 15%;
     --popover-foreground: 240 5% 90%;
-    --primary: 40 90% 60%;
+    --primary: 200 90% 60%;
     --primary-foreground: 240 10% 10%;
     --secondary: 240 10% 20%;
     --secondary-foreground: 240 5% 90%;
@@ -44,7 +44,7 @@
     --destructive-foreground: 0 0% 100%;
     --border: 240 10% 25%;
     --input: 240 10% 25%;
-    --ring: 40 90% 60%;
+    --ring: 200 90% 60%;
   }
 }
 
