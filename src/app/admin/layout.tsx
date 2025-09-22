@@ -1,8 +1,9 @@
 
+
 'use client';
 
 import { AuthProvider, useAuth } from '@/contexts/auth-context';
-import { useRouter } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { useEffect } from 'react';
 import { Sidebar, SidebarProvider, SidebarHeader, SidebarContent, SidebarMenu, SidebarMenuItem, SidebarMenuButton, SidebarInset } from '@/components/ui/sidebar';
 import { Home, Package, LogOut, Loader2 } from 'lucide-react';
@@ -11,22 +12,35 @@ import { signOut } from 'firebase/auth';
 import { auth } from '@/lib/firebase';
 import { Logo } from '@/components/logo';
 
-function AdminLayoutContent({
+function AdminPagesLayout({
     children,
 }: {
     children: React.ReactNode;
 }) {
     const { user, loading } = useAuth();
     const router = useRouter();
+    const pathname = usePathname();
 
     useEffect(() => {
-        if (!loading && !user) {
+        if (!loading && !user && pathname !== '/admin/login') {
             router.push('/admin/login');
         }
-    }, [user, loading, router]);
+    }, [user, loading, router, pathname]);
 
-    if (loading || !user) {
+    if (loading) {
         return (
+            <div className="flex min-h-screen items-center justify-center">
+                <Loader2 className="h-8 w-8 animate-spin" />
+            </div>
+        );
+    }
+    
+    if (pathname === '/admin/login') {
+        return <>{children}</>;
+    }
+
+    if (!user) {
+       return (
             <div className="flex min-h-screen items-center justify-center">
                 <Loader2 className="h-8 w-8 animate-spin" />
             </div>
@@ -82,7 +96,7 @@ export default function AdminLayout({
 }) {
     return (
         <AuthProvider>
-            <AdminLayoutContent>{children}</AdminLayoutContent>
+            <AdminPagesLayout>{children}</AdminPagesLayout>
         </AuthProvider>
     )
 }
